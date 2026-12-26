@@ -36,6 +36,6 @@ if %ERRORLEVEL% NEQ 0 (
 )
 
 echo ===================================================
-echo Done! Code successfully pushed to https://github.com/probat1/Voice-data-collector
+echo Done! Code successfully pushed to https://github.com/jawakar01/Voice-data-collector
 echo ===================================================
 pause
