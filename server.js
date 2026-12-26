@@ -20,6 +20,13 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   let filePath = path.join(PUBLIC_DIR, req.url === '/' ? 'index.html' : req.url.split('?')[0]);
+
+  // Only serve files inside this folder, so "/../" can't reach the rest of the computer.
+  if (!filePath.startsWith(PUBLIC_DIR + path.sep)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain' });
+    res.end('403 Forbidden');
+    return;
+  }
   
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
@@ -40,6 +47,7 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running on local network at http://0.0.0.0:${PORT}/`);
+// 127.0.0.1 keeps the server private to this computer.
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(`Server running at http://localhost:${PORT}/`);
 });
